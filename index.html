@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VFCzniKPjXnlWxYLWM5pna6x7hpJ0nc6Jku5VZx7KvY=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob: https://*.trycloudflare.com https://*.lhr.life; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴体验版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SEjQSTsDRYlokzA3WFVlaWQS6d5aYfuTJzlQQyaV1gk=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob: https://*.trycloudflare.com https://*.lhr.life; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴体验版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.55}
 .wrap{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:22px 18px;min-width:1000px}
@@ -727,6 +727,8 @@ dialog{border:none;border-radius:25px;width:min(440px,92vw);max-height:86dvh;pad
 .jd-pick .ck{align-self:flex-start;margin-top:4px;border-radius:50%;width:22px;height:22px}
 .jd-pick[aria-checked=false]{color:#75827b}
 .jd-row .jd-edit{height:42px;width:36px;font-size:15px;color:#2f7057;text-decoration:underline;text-underline-offset:4px}
+.jd-guide{display:flex;gap:10px;align-items:flex-start;background:#eff4ec;border-radius:14px;padding:13px 14px;margin:1px 0 16px;color:#305444;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.jd-guide p{margin:0}.jd-guide img{width:32px;height:36px;object-fit:contain;flex:none}
 .jd-original{border-top:1px solid #ebe6db;margin:0;padding:0;color:#526e5e;font-size:14px}
 .jd-original summary{min-height:48px;line-height:48px;cursor:pointer;list-style-position:inside}
 .jd-original summary span{float:right;color:#728477;font-size:13px}.jd-original p{margin:0 0 14px;padding:0 0 0 11px;border-left:3px solid #ccded1;line-height:1.75;color:#526559;white-space:pre-wrap}
@@ -1409,18 +1411,80 @@ function replyWithoutNote(c,raw,rec){
  if(c)touch(c);
  return true;
 }
-// 回到小小时保留一个真实话题的入口。明确结束的对话仍可在历史中找到。
+// 把想弄明白的事和小小给的建议分开，后者不写入手记或待办。
+function talkFiller(t){
+ const s=t.replace(/[\s\p{P}\p{S}]/gu,'');
+ return !s||/^(?:那|然后|所以|嗯|小小)?(?:你猜猜看|你猜猜|你猜|猜猜|后来|继续|然后|还有|你说|是吗|好吧|真的吗|怎么说|你觉得|你知道吗|为什么|怎么了|怎么做|那怎么办|说说看|你呢|对呀|对的|说得对|没事|没什么|不知道|好像是|是的|好啊|没错|试试)(?:呢|呀|嘛|吧|啊|吗|哦)?$/.test(s);
+}
+function careQuestion(t){
+ return /陪伴|陪着|陪在|陪[他她您你爸妈家]|陪一陪|陪得|陪人/.test(t)&&/价值|意义|需要的陪|算不算|算是|算吗|够不够|有帮助|(?:怎样|怎么|如何|什么样).{0,9}陪|陪.{0,6}(?:才好|好吗|有用吗|够吗)/.test(t);
+}
+function careReply(t,last=''){
+ if(xiaoAI.localOnly(t)||/别给|不要建议|不想听建议|只想说说|只想倾诉|就想说说|不用给我建议|听我说就好|别问了/.test(t))return '';
+ if(careQuestion(t))return '有时候，一个人想说话，您肯听。想安静，您也能陪着坐一会儿。这就很有意义。';
+ if(careQuestion(last)&&/不说话|没说|安静|坐着|坐在|坐一会|沉默/.test(t))return '也算呀。两个人在一起，话少一点也没关系。您可以轻声问问，“我就坐这儿陪你，好吗？”';
+ return '';
+}
+function reflectionHint(src){
+ if(xiaoAI.localOnly(src)||/别给|不要建议|不想听建议|只想说说|只想倾诉|就想说说|不用给我建议|听我说就好|别问了|别再问|不想聊|已经想明白|已经解决/.test(src))return '';
+ if(careQuestion(src))return /坐在|安静|沉默|不说话|没说/.test(src)?'下次坐在一起时，可以轻声问一句，“我就这样陪你坐会儿，好吗？”':'下次见面时，可以问问，“今天想聊聊天，还是咱们就一起坐会儿？”';
+ if(/分担|换班|替班|一个人扛|轮流/.test(src))return '可以先想想，哪一小段时间最希望有人来替您一会儿？';
+ if(/开口|怎么说|怎么聊|告诉|沟通/.test(src))return '咱们可以先在这儿试着说第一句，不用一次把话说完。';
+ if(/关灯|开灯|夜灯|留灯/.test(src))return '可以一起试试不同的亮度，再问问，“这样你觉得舒服些吗？”';
+ return '咱们可以从最近的一次说起。那时候，您最拿不准的是哪一刻？';
+}
+// 每段私聊有新内容才整理一次。只用当前会话最近几句中允许联网的本人发言。
+const talkSummaries=new WeakMap();
+function talkSummary(v,msgs,load){
+ const rows=msgs.filter(m=>m.w==='u'&&!m.smallTalk&&!m.event?.skip&&!m.todoTurn);
+ if(!rows.length)return '';
+ const last=rows.at(-1),cached=talkSummaries.get(msgs);
+ if(cached?.last===last)return cached.text;
+ if(!load)return '';
+ const entries=[];let privatePart=false,media='';
+ for(const m of rows){
+  const text=sgDecode(m.t||'').trim();
+  if(m.clip)media=chatMedia.names[m.clip.kind];
+  if(xiaoAI.localOnly(text)||/证件|存折|不要复述|别再提|只说给你听/.test(text)){entries.length=0;privatePart=true;continue}
+  if(!text||talkFiller(text)||instructionOnly(text)||quietReply(text))continue;
+  entries.push({m,text:xiaoAI.clean(text)});
+ }
+ const topic=sgDecode(v.topic||'');
+ const generic=['和小小聊聊','说说心里话','聊聊今天的事','新对话','想说的话','聊聊怎么开口'].includes(topic);
+ let line='';
+ const recent=entries.slice(-2).map(x=>x.text.replace(/^(?:小小[，, ]*|嗯[，, ]*|我想问问[，, ]*)/,'').replace(/[。！!，, ]+$/,''));
+ if(!recent.length){
+  if(privatePart)return '继续上次的私聊';
+  if(media)return '接着聊上次分享的'+media;
+  return generic||xiaoAI.privateText.test(topic)?'':topic;
+ }
+ const detail=t=>t.split(/[。！？!，,]/u).map(z=>z.trim()).find(z=>z.length>=6&&z.length<=24)||t;
+ const main=recent.length===2&&recent.join('，').length<=24?recent.join('，'):detail(recent.find(t=>t.length>=6)||recent.at(-1));
+ if(v.rec?.digest&&v.rec.items?.some(x=>x.on))line=sgDecode(v.rec.items.find(x=>x.on).t);
+ else if(careQuestion(main)&&/价值|意义/.test(main))line='您在想，怎样的陪伴才真正有意义？';
+ else if(v.tryWords)line='上次练习说的那句话';
+ else if(/^(?:我想|我在|我和|我还|我有|我担心|我怕|我希望|我今天|我没|我不)/.test(main))line='您'+main.slice(1);
+ else if(/^(?:想|希望|担心|怕|准备|打算|不知道|想知道)/.test(main))line='您'+main;
+ else line='上次聊到'+main.replace(/^我(?=[爸妈爷奶哥姐弟妹])/,'您');
+ const entry={last,text:sgShort(line,28)};talkSummaries.set(msgs,entry);
+ // 手记只在点整理时发送。附件、敏感信息和已经跳过的发言不进入摘要。
+ const turns=entries.filter(x=>msgs.slice(-9).includes(x.m)&&x.text.length<=900).map(x=>({role:'user',content:x.text}));
+ if(!xiaoAI.enabled||v.kind==='node'||v.tryWords||!turns.length||turns.at(-1).content!==entries.at(-1).text)return entry.text;
+ const state=S;
+ xiaoAI.request('conversationSummary',turns,new AbortController()).then(t=>{
+  if(S!==state||talkSummaries.get(msgs)!==entry||!t||typeof t!=='string'||t.length<6||t.length>30||xiaoAI.localOnly(t)||talkFiller(t)||!Array.from(t).some((c,i)=>i>0&&turns.some(m=>m.content.includes(t.slice(i-1,i+1)))))return;
+  entry.text=t;
+  for(const el of document.querySelectorAll('[data-talk-summary]'))if(el.dataset.talkSummary===v.id)el.textContent=t;
+ });
+ return entry.text;
+}
 function lastOpenTalk(current){
  for(const v of convs()){
   if(v.id===current.id||v.kind==='node'&&v.saved)continue;
   const msgs=v.rec?.msgs||v.msgs||[];
-  const last=msgs.filter(m=>m.w!=='s').at(-1);
-  if(last?.ended)return '';
-  const line=msgs.findLast(m=>m.w==='u'&&!m.smallTalk&&!m.event?.skip);
-  if(!line)continue;
-  const subject=['和小小聊聊','说说心里话','聊聊今天的事','新对话'].includes(v.topic)?(line.t||chatMedia.names[line.clip?.kind]||'上次的对话'):v.topic;
-  const title=/账号|证件|密码|存折|银行卡|\d{7,}/.test(subject)?'上次的对话':subject;
-  return `<section class="stay-recent"><h3>接着上次</h3><button class="stay-last"${openConv(v)}><span>${sgIcon('comm')}</span><b>${sgEscape(sgShort(sgDecode(title),28))}</b>${sgIcon('next')}</button></section>`;
+  if(msgs.filter(m=>m.w!=='s').at(-1)?.ended)return '';
+  const title=talkSummary(v,msgs,true);if(!title)continue;
+  return `<section class="stay-recent"><h3>接着上次</h3><button class="stay-last"${openConv(v)}><span>${sgIcon('comm')}</span><b data-talk-summary="${v.id}">${sgEscape(title)}</b>${sgIcon('next')}</button></section>`;
  }
  return '';
 }
@@ -1457,9 +1521,9 @@ SC.xx={t:'小小',bottom:1,dt:()=>'小小 · 对话',desc:'输入框左侧的「
 
 
 ACT.xxNew=()=>{const c=S.xxCur&&getConv(S.xxCur);if(cur().n==='xx'&&c&&!hasUser(c)){toast('已经是新对话了');return}newFree();if(cur().n==='xx'){render(true)}else popTo('xx',baseStack('xx').concat([{n:'xx',p:{}}]));toast('开了一个新对话')};
-SC.xxhist={t:'历史对话',under:'xx',dt:()=>'小小 · 历史对话',desc:'聊过的所有对话都在这里，按时间排，最近聊的在最上面。每条写着从哪开始聊的、最后一句话。点进去可以接着聊。',
+SC.xxhist={t:'历史对话',under:'xx',dt:()=>'小小 · 历史对话',desc:'聊过的所有对话都在这里，按时间排，最近聊的在最上面。每条写着从哪开始聊的，还有聊到的内容。点进去可以接着聊。',
  hd:()=>({r:`<span class="hbtn"${A('xxNew')}>＋<em>新对话</em></span>`}),
- body:()=>{const L=convs();const g=[['今天',L.filter(c=>c.when.startsWith('今天'))],['更早',L.filter(c=>!c.when.startsWith('今天'))]];if(!L.length)return nothing('还没有聊过天','和小小说过的话会留在这里。');return g.filter(x=>x[1].length).map(x=>`<div class="sec">${x[0]}</div><div class="lst">${x[1].map(c=>LI(`<div class="row sp"><span class="t">${sgEscape(c.topic)}</span><span class="m">${c.when.replace('今天 ','')}</span></div><div class="row" style="gap:6px;margin-top:2px"><span class="ftag">${c.from}</span>${c.kind==='node'&&c.saved?'<span class="ftag ok2">已整理</span>':''}${c.kind==='talk'?'<span class="ftag">仅自己可见</span>':''}</div><div class="m clamp1">${lastLine(c)}</div>`,CHEV,`<span class="ic">${ICON[c.ic]||ICON.comm}</span>`,openConv(c))).join('')}</div>`).join('')+'<div class="lock">家人看不到您的私聊。手记可在原话题回看。</div>'}};
+ body:()=>{const L=convs();const g=[['今天',L.filter(c=>c.when.startsWith('今天'))],['更早',L.filter(c=>!c.when.startsWith('今天'))]];if(!L.length)return nothing('还没有聊过天','和小小说过的话会留在这里。');return g.filter(x=>x[1].length).map(x=>`<div class="sec">${x[0]}</div><div class="lst">${x[1].map(c=>LI(`<div class="row sp"><span class="t">${sgEscape(c.topic)}</span><span class="m">${c.when.replace('今天 ','')}</span></div><div class="row" style="gap:6px;margin-top:2px"><span class="ftag">${c.from}</span>${c.kind==='node'&&c.saved?'<span class="ftag ok2">已整理</span>':''}${c.kind==='talk'?'<span class="ftag">仅自己可见</span>':''}</div><div class="m clamp1" data-talk-summary="${c.id}">${sgEscape(talkSummary(c,c.rec?.msgs||c.msgs||[],false))||lastLine(c)}</div>`,CHEV,`<span class="ic">${ICON[c.ic]||ICON.comm}</span>`,openConv(c))).join('')}</div>`).join('')+'<div class="lock">家人看不到您的私聊。手记可在原话题回看。</div>'}};
 SC.chat={t:'小小',bottom:1,under:'xx',dt:p=>{const c=getConv(p.cid);return c?'和小小聊 · '+c.topic:'和小小聊'},desc:p=>{const c=getConv(p.cid);return (c&&c.kind==='todo')?'说到要做的事，小小会问一句要不要记成待办。可以选全家看到还是只自己看，点"记下"就进了待办清单。这段对话会留在"历史"里，随时能回来接着聊。':'从这一页进来，就是这个话题。打字或点话筒说话，确认后再发送。聊过的都留在"历史"里；右上角可以开一个新对话，输入框左侧的「＋」可以发照片、视频和录音。'},
  hd:()=>({t:'小小',r:`<span class="hbtn"${G('xxhist')}>${ICON.list}<em>历史</em></span><span class="hbtn"${A('xxNew')} aria-label="新对话">＋<em>新对话</em></span>`}),
  enter:p=>{let c=p.cid&&getConv(p.cid);if(!c){const k=p.mode||'talk',d=CT[k];c={id:nid(),kind:k,p:{seg:p.seg,k:p.k},topic:ctT(d,p),from:d.from,ic:d.ic,when:'今天 '+now(),step:0,msgs:[{w:'x',t:d.first(p)}]};if(p.tryWords)wordsStart(c,p);if(k==='todo')c.todoAsk={};S.pending=c;p.cid=c.id}S.chat[c.id]=c.msgs},
@@ -1624,8 +1688,74 @@ ${sgH('家里的故事')}<div class="sg-list">${[['frag','拾光碎片',S.photos
 SC.album={t:'拾光碎片',under:'help',hd:()=>({r:`<button class="sg-switch"${G('psearch')}>${sgIcon('search')}找照片</button>`}),cta:()=>({label:'添加照片',x:A('photoAdd')}),body:()=>S.photos.length?photoGrid(S.photos):nothing('还没有照片','添加一张照片，再写下它背后的故事。')};
 SC.psearch={t:'找照片',under:'album',enter:()=>{S.search={term:''}},body:()=>`<div class="lst form"><div class="fi"><span>关键词</span><input data-bind="search.term" value="${sgEscape(S.search.term)}" placeholder="名字、地点或故事"></div></div><button class="btn2"${A('photoFind')}>查找</button>${S.search.ran?(S.search.rows.length?photoGrid(S.search.rows):nothing('没找到相关照片')):''}`};
 ACT.photoFind=()=>{const q=S.search;q.ran=true;q.rows=S.photos.filter(p=>[p.title,p.story,p.sub].join(' ').includes(q.term.trim()));render()};
-ACT.photoAdd=()=>sheet(`<div class="sh">添加照片</div>${['从相册选择','拍照或翻拍'].map((s,i)=>`<label class="btn${i?'2':''}">${s}<input type="file" hidden accept="image/*" ${i?'capture="environment"':''} data-clean-photo></label>`).join('')}<div class="lock">照片仅保留在本页</div><span class="btn2"${A('closeSheet')}>取消</span>`);
-document.addEventListener('change',async e=>{if(!e.target.matches('[data-clean-photo]'))return;const state=S,file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file),img=new Image();img.src=url;try{await img.decode()}catch{URL.revokeObjectURL(url);toast('这张照片无法打开，请换一张');return}if(S!==state||!e.target.isConnected){URL.revokeObjectURL(url);return}if(S.pickedPhoto)URL.revokeObjectURL(S.pickedPhoto.url);S.pickedPhoto={url,id:nid(),title:'',sub:'',story:''};go('scanres')});
+ACT.photoAdd=()=>sheet(`<div class="sh">添加照片</div>${['从相册选择','拍照或翻拍'].map((s,i)=>`<label class="btn${i?'2':''}">${s}<input type="file" hidden accept="${i?'image/*':'image/*,.heic,.heif'}" ${i?'capture="environment"':''} data-clean-photo></label>`).join('')}<div class="lock" role="status">照片仅保留在本页</div><span class="btn2"${A('closeSheet')}>取消</span>`);
+// 拾光碎片和小小共用。先让浏览器读取，遇到不支持的 HEIC 才在本页解码。
+let photoEngine;
+async function loadPhotoEngine(){
+ const r=await fetch('./assets/heic-worker.js',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(60000)});
+ if(!r.ok)throw Error('engine');
+ const bytes=await r.arrayBuffer(),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!=='965b635c2201806d4b55e85a1991d89e4239addd1358de90067579232ac44966')throw Error('engine');
+ return bytes;
+}
+async function convertHeif(file){
+ if(file.size>64*1024*1024)throw Error('size');
+ photoEngine??=loadPhotoEngine().catch(()=>{photoEngine=null;throw Error('engine')});
+ const src=await photoEngine,buffer=await file.arrayBuffer();
+ const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));let worker,timer;
+ try{
+  worker=new Worker(url);
+  const image=await new Promise((resolve,reject)=>{
+   const fail=()=>reject(Error('heic'));timer=setTimeout(fail,30000);worker.onerror=fail;
+   worker.onmessage=e=>e.data.imageData?resolve(e.data.imageData):fail();
+   worker.postMessage({id:1,buffer},[buffer]);
+  });
+  const cv=document.createElement('canvas');
+  try{
+   cv.width=image.width;cv.height=image.height;cv.getContext('2d').putImageData(image,0,0);
+   return await new Promise((resolve,reject)=>cv.toBlob(b=>b?resolve(b):reject(Error('heic')),'image/jpeg',.93));
+  }finally{cv.width=1;cv.height=1}
+ }finally{clearTimeout(timer);worker?.terminate();URL.revokeObjectURL(url)}
+}
+function showPhoto(blob){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(blob);
+  const fail=()=>{clearTimeout(timer);URL.revokeObjectURL(url);reject(Error('format'))};
+  const timer=setTimeout(fail,15000);
+  img.onerror=fail;img.onload=()=>{clearTimeout(timer);if(!img.naturalWidth||!img.naturalHeight)return fail();resolve({url,ratio:img.naturalWidth/img.naturalHeight})};img.src=url;
+ });
+}
+async function openPhoto(file,progress){
+ if(!file.size)throw Error('empty');
+ if(/svg|html|xml/i.test(file.type)||/\.(?:svgz?|html?|xml)$/i.test(file.name||''))throw Error('format');
+ try{return await showPhoto(file)}catch{}
+ const head=new Uint8Array(await file.slice(0,64).arrayBuffer()),brand=String.fromCharCode(...head);
+ if(brand.slice(4,8)==='ftyp'&&/hei[cfmxs]|hev[cxs]|mif1|msf1/.test(brand.slice(8))){
+  progress();return showPhoto(await convertHeif(file));
+ }
+ // 某些系统相册交来的是临时文件，或文件的类型标记与内容不同。重新从字节读取。
+ const kind=head[0]===255&&head[1]===216?'jpeg':head[0]===137&&brand.slice(1,4)==='PNG'?'png':brand.startsWith('GIF8')?'gif':brand.slice(8,12)==='WEBP'?'webp':brand.slice(8,12)==='avif'?'avif':'';
+ if(!kind||file.size>64*1024*1024)throw Error('format');
+ return showPhoto(new Blob([await file.arrayBuffer()],{type:'image/'+kind}));
+}
+function photoProblem(e){
+ const reasons={empty:'这张照片没有内容，请重新选择',size:'照片较大，请先导出为 JPG 再添加',engine:'照片转换工具没加载好，请检查网络后重试',heic:'这张 HEIC 没读完整，可以导出为 JPG 再添加',NotReadableError:'请先把照片下载到这台设备，再重新选择',NotFoundError:'没找到照片原件，请重新选择'};
+ return reasons[e.name]||reasons[e.message]||'没能读出这张照片，请试试 JPG 或 PNG 格式';
+}
+let photoPick=0;
+document.addEventListener('change',async e=>{
+ const input=e.target;if(!input.matches('[data-clean-photo]'))return;
+ const state=S,file=input.files[0];if(!file)return;input.value='';
+ const key=++photoPick,active=()=>S===state&&input.isConnected&&key===photoPick;
+ const status=sg('sheetbox').querySelector('.lock');status.textContent='正在打开照片…';
+ try{
+  const {url}=await openPhoto(file,()=>{if(active())status.textContent='正在本机转换照片…'});
+  if(!active()){URL.revokeObjectURL(url);return}
+  if(S.pickedPhoto)URL.revokeObjectURL(S.pickedPhoto.url);
+  S.pickedPhoto={url,id:nid(),title:'',sub:'',story:''};go('scanres');
+ }catch(err){if(active()){status.textContent='照片仅保留在本页';toast(photoProblem(err))}}
+});
+
 const memoryFields=(k,o)=>`<div class="lst form"><div class="fi"><span>照片名</span><input data-bind="${k}.title" value="${sgEscape(o.title)}" placeholder="选填" maxlength="32"></div><div class="fi"><span>时间地点</span><input data-bind="${k}.sub" value="${sgEscape(o.sub)}" placeholder="选填" maxlength="60"></div></div><div class="sec">照片背后的故事</div><textarea rows="4" data-bind="${k}.story" placeholder="可以以后再说">${sgEscape(o.story)}</textarea>`;
 SC.scanres={t:'添加照片',under:'album',body:()=>`<img class="clean-photo" src="${S.pickedPhoto.url}" alt="所选照片">${memoryFields('pickedPhoto',S.pickedPhoto)}`,cta:()=>({label:'保存照片',x:A('scanSave')})};
 ACT.scanSave=()=>{const p=S.pickedPhoto;if(!p)return;p.told=!!p.story.trim();S.photos.unshift(p);delete S.pickedPhoto;replace('photo',{id:p.id})};
@@ -2241,7 +2371,7 @@ SC.nchat.reenter=p=>{const c=getConv(p.cid);if(c)S.rec=c.rec};
 SC.nchat.mic=p=>{const r=S.rec;return {compose:1,primary:r.notes?.length||r.items.length?['聊完了，整理','nsumGo']:null,run:()=>{
  if(!S._typed)return;
  if(replyWithoutNote(getConv(r.cid),S._typed,r))return;
- const raw=S._typed,txt=sgEscape(raw),own=r.who===2,ctx=sgFollow(raw,p.i,undefined,r.lastCase),c=getConv(r.cid);if(journalRequest(r,raw,ctx))return;r.lastCase=ctx.urgent||ctx.j==null?null:[ctx.i,ctx.j];r.typed=true;r.round++;r.msgs.push({w:'u',t:txt},{w:'x',t:sgEscape(ctx.reply),pose:sgLampPose(ctx)});r.utt.push(txt);
+ const raw=S._typed,txt=sgEscape(raw),own=r.who===2,ctx=sgFollow(raw,p.i,undefined,r.lastCase),c=getConv(r.cid);if(journalRequest(r,raw,ctx))return;r.lastCase=ctx.urgent||ctx.j==null?null:[ctx.i,ctx.j];r.typed=true;r.round++;r.msgs.push({w:'u',t:txt},{w:'x',t:sgEscape(ctx.urgent?ctx.reply:careReply(raw,sgDecode(r.msgs.findLast(m=>m.w==='u')?.t||''))||ctx.reply),pose:sgLampPose(ctx)});r.utt.push(txt);
  const m=r.msgs.at(-2);m.event=sgEvent(raw,'手记对话',p.i,r.cid,r.who);m.event.topic=r.lastCase;m.event.draft=!ctx.urgent;journalDigest.collect(r,m);if(c)touch(c)
 }}};
 SC.nsum.mic=null;SC.nsum.cta=()=>S.rec?.typed&&!S.rec.digest?.pending&&S.rec.items.length?{label:'保存到记录',dis:!S.rec.items.some(x=>x.on),x:A('nsumSave')}:null;
@@ -2538,6 +2668,7 @@ function conversationLine(raw,v,last=''){
  if(v.urgent||letterMedical(raw)||/证件号|密码|银行卡|账号/.test(raw))return v.reply;
  if(/不想听建议|别给我建议|只想说说|只想有人听|听我说就好|别问了/.test(raw))return '好，我听着。';
  if(/就想静静|安静一会|先别说话|陪我待会/.test(raw))return '好，我在。';
+ const gentle=careReply(raw);if(gentle)return gentle;
  if(/^(妈妈|她|我妈).{0,12}(吃了|喝了|只吃|只喝)/.test(raw)&&!v.feel&&v.i==null)return '吃喝的时候，您有留意到她舒不舒服吗？';
  if(v.feel==='meetings')return '开了三个会，又一路赶到医院。现在终于能坐一会儿了。';
  if(v.feel==='double'&&/下班/.test(raw))return '刚下班就赶过来，一路上也没顾得上歇一歇吧。';
@@ -3135,7 +3266,7 @@ const xiaoAI=(()=>{
   if(!enabled){if(location.hash)document.querySelector('.sg-edition').textContent='本地体验 · 请核对链接';return}
   document.querySelector('.sg-edition').textContent='连接中 · 刷新清空';check();
   window.addEventListener('online',check);window.addEventListener('hashchange',async()=>{const before=sgRelay;try{await verifyInvite()}catch{}if(sgRelay&&sgRelay!==before){enabled=true;check()}});window.addEventListener('offline',()=>state(false));
-  document.querySelector('#sgGuide .sg-sample').textContent='语音在本机转文字。联网 AI 只读本次对话最近几句文字。主动勾选后，才会一起发送照片缩略图或视频截图。整理手记只读本次待整理的发言。勾选生成日报时，仅发送这一条记录，紧急内容在本机整理。请使用虚构信息。刷新后清空本轮内容。';
+  document.querySelector('#sgGuide .sg-sample').textContent='语音在本机转文字。联网 AI 只读本次对话最近几句文字。回到小小时，会用最近的发言概括上次的话题。主动勾选后，才会一起发送照片缩略图或视频截图。整理手记只读本次待整理的发言。勾选生成日报时，仅发送这一条记录，紧急内容在本机整理。请使用虚构信息。刷新后清空本轮内容。';
   window.addEventListener('pagehide',reset);
  }
  function reset(){for(const token of traffic)token.abort();traffic.clear();pending.clear()}
@@ -3321,12 +3452,37 @@ const journalDigest=(()=>{
   for(const x of merged.values())put(x.text+'。',x.refs);
   return points.slice(0,3);
  }
+ function localQuestion(r,lines){
+  const list=lines.map((t,i)=>({t,i:i+1})).filter(({t})=>usable(t)&&!talkFiller(t)&&!xiaoAI.localOnly(t));
+  const src=list.map(x=>x.t).join('，');
+  if(!src||/已经想明白|我明白了|我想通了|不用再想|不再纠结|已经解决|最后决定|商量好了|我决定了/.test(src))return;
+  const asks=t=>/如何|怎么|怎样|什么|为什么|能否|是否|算不算|能不能|要不要|该不该|是不是|困惑|想知道|不清楚|不明白|不知道|拿不准|犹豫|纠结|[？?]|吗[。！]?$/.test(t);
+  const q=list.findLast(x=>asks(x.t)&&x.t.length>=5);if(!q)return;
+  const about=list.filter(x=>/陪|坐在|安静|沉默|没说|说话|这样也算/.test(x.t));
+  const value=careQuestion(src)&&about.some(x=>asks(x.t));
+  if(!value&&!/家人|爸|妈|她|他|奶奶|爷爷|陪|照护|照顾|关心|开口|分担|换班|轮流|相处|告别|担心|害怕|难受|孤单|孤独|心里|照料|倾听|遗憾|遗愿|心愿|惦记|沟通|愧疚|生气|休息|难过|累|压力|安慰/.test(src))return;
+  let text=q.t.replace(/^(?:小小[，, ]*|我想问(?:问)?(?:你)?[，, ]*|请问[，, ]*|你觉得[，, ]*|你说(?=我)|能不能告诉我[，, ]*)+/,'').replace(/[。！？!?，, ]+$/,'');
+  if(value&&/价值|意义|算不算|这样也算/.test(src)){
+   text=/坐在|坐着|安静|沉默|没说|不说话/.test(src)?'我还在想，安静地坐在身边，也算是有价值的陪伴吗？':'我还在想，怎样陪在身边，才是对方真正需要的？';
+  }else{
+   if(text.length>57||text.length<4||/^(?:你|您|请|帮我|给我|再说|这是什么)/.test(text))return;
+   text=/^我(?:担心|拿不准|不清楚|不明白|不知道|有些困惑|在想|想知道|怕|犹豫|纠结)/.test(text)?text+'。':'我还在想，'+text+'？';
+  }
+  return {...item(r,text,value?about.map(x=>x.i):[q.i]),reflection:true,guide:reflectionHint(src)};
+ }
+ function fallback(r,lines){
+  const q=localQuestion(r,lines),facts=local(r,lines);
+  if(!q)return facts;
+  const unresolved=facts.find(x=>/没商量好|还没定|还没商定/.test(x.t));
+  if(unresolved){unresolved.guide=q.guide;return facts}
+  return [q,...facts.filter(x=>!x.refs.some(k=>q.refs.includes(k)))].slice(0,3);
+ }
  function validate(r,rows,lines){
   if(!Array.isArray(rows)||rows.length>3)return;
   const found=[];
   for(const entry of rows){
-   const {text,refs}=entry||{};
-   if(typeof text!=='string'||text.length<4||text.length>68||/[<>？?]|应该|建议|待办|提醒您/.test(text)||xiaoAI.privateText.test(text)||!Array.isArray(refs)||!refs.length||refs.some(n=>!Number.isInteger(n)||!lines[n-1]))return;
+   const {text,refs}=entry||{},reflection=entry?.kind==='reflection';
+   if(typeof text!=='string'||text.length<4||text.length>68||!reflection&&/[？?]/.test(text)||/[<>]|应该|建议|待办|提醒您/.test(text)||xiaoAI.privateText.test(text)||!Array.isArray(refs)||!refs.length||refs.some(n=>!Number.isInteger(n)||!lines[n-1]))return;
    const src=refs.map(n=>lines[n-1]).join('，');
    if(/(?:意见不一|没商量|还没定|尚未|还没决定|没说好|没确定|为先|优先|听谁的)/.test(src)&&/(?:决定了|说定了|约定|已经商量|同意了|商量好了)/.test(text))return;
    if(/不喜欢|不愿意|不想|不同意|不接受|不爱|不要|不希望|不能|不肯/.test(src)&&!/[不无没未]|拒绝|避免|反对|不愿/.test(text)&&!/改成|说错了|改主意/.test(src))return;
@@ -3336,7 +3492,14 @@ const journalDigest=(()=>{
    if(/不喜欢关灯/.test(src)&&/更喜欢开着灯|希望开灯|想开灯/.test(text))return;
    const key=normal(text);if(found.some(x=>normal(sgDecode(x.t))===key))continue;
    const plain=text.replace(/(?:记录人|记录者|照护者本人)/g,'我').replace(/，且/g,'，').replace(/灯怎么开还没商定/g,'要不要留灯还没定').replace(/妈妈要全关灯/g,'妈妈要把灯全关了');
-   found.push(item(r,/[。！]$/.test(plain)?plain:plain+'。',refs));
+   const point=item(r,/[。！？?]$/.test(plain)?plain:plain+'。',refs);
+   if(reflection){
+    point.reflection=true;
+    const hint=reflectionHint(lines.join('，')),g=entry.guide;
+    const concrete=typeof g==='string'&&g.length<=65&&g.length>=8&&!xiaoAI.localOnly(g)&&!/[<>]|一定|就是安心|能感受|分量|您应该|建议您|必须|最有感觉|很踏实|肯定|他会觉得|她会觉得|会让|对方会/.test(g)&&/试|问|听听|一起|聊聊|留意|说|坐坐|坐一会|想想|写下|看看|选|[“「]/.test(g);
+    point.guide=hint&&(concrete?g:reflectionHint(src));
+   }
+   found.push(point);
   }
   const source=lines.join('，'),out=found.map(x=>sgDecode(x.t)).join(' ');
   if(/全都关|灯都关|全关/.test(source)&&/灯/.test(source)&&/我(?:又|却)?不喜欢关灯/.test(source)&&(!/全|都|所有/.test(out)||!out.includes('我')||found.length>1||/以谁|听谁|为先|优先/.test(source)&&!/没|未|待商量/.test(out)))return;
@@ -3350,7 +3513,7 @@ const journalDigest=(()=>{
   const lines=rawOf(r),state=S;
   const canAsk=xiaoAI.enabled&&lines.length<=40&&lines.reduce((n,l)=>n+l.length,0)<=5800&&lines.every(t=>usable(t)&&t.length<=900&&!xiaoAI.localOnly(t)&&!/证件|医嘱|止痛|处方/.test(t));
   const d=r.digest={pending:canAsk,source:'本机整理'};
-  if(!canAsk)r.items=local(r,lines);
+  if(!canAsk)r.items=fallback(r,lines);
   go('nsum',{i:r.i,cid:r.cid});
   if(!canAsk)return;
   const token=d.token=new AbortController();
@@ -3358,7 +3521,15 @@ const journalDigest=(()=>{
    if(state!==S||d!==r.digest)return;
    const found=validate(r,data?.items,lines);
    d.pending=false;delete d.token;
-   if(found){r.items=found;d.source='AI 整理'}else r.items=local(r,lines);
+   if(found?.length){
+    r.items=found;d.source='AI 整理';
+    const q=localQuestion(r,lines);
+    if(q&&!found.some(x=>x.reflection)){
+     const match=found.find(x=>x.refs.some(k=>q.refs.includes(k)));
+     if(match&&/拿不准|还没|没有定|不确定|想知道|困惑|怎么|怎样|能否|如何|想弄清|陪伴/.test(sgDecode(match.t)))match.guide=q.guide;
+     else if(!match&&found.length<3&&careQuestion(lines.join('，')))r.items.unshift(q);
+    }
+   }else r.items=fallback(r,lines);
    if(cur().n==='nsum'&&S.rec===r&&cur().p.cid===r.cid)render();
   });
  }
@@ -3367,7 +3538,9 @@ const journalDigest=(()=>{
   const live=!saved,loading=live&&r.digest.pending;
   const meta=saved?`${r.d} ${r.t}`:loading?'正在整理':r.digest.source;
   const rows=r.items.map((x,k)=>live?`<div class="jd-row"><button class="jd-pick" role="checkbox" aria-checked="${!!x.on}"${A('recTog',k)}><span class="ck${x.on?' on':''}">${x.on?'✓':''}</span><span>${x.t}</span></button><button class="jd-edit" aria-label="修改第${k+1}条要点"${A('itEdit',k)}>改</button></div>`:`<p class="jd-point">${x.t}</p>`).join('');
-  return `<article class="jd"><div class="jd-meta">${sgEscape(meta)}<span>${sgEscape(WHO3[r.who])}</span></div><h2>${sgEscape(NS[r.i].name)}</h2>${loading?`<div class="jd-wait" role="status">${sgLamp('listen')}小小正在整理这次聊到的事…</div>`:rows||'<p class="jd-quiet">这次还没有明确的事要记。可以接着聊，也可以自己写一句。</p><button class="jd-add" data-act="jdAdd">自己写一句</button>'}${!loading?originals(saved?r.utt:rawOf(r).map(sgEscape)):''}</article>${live&&!loading&&rows?'<p class="jd-note">只把勾选的要点存进手记。</p>':''}`;
+  const guide=live&&!loading&&r.items.find(x=>x.on&&!x.ed&&x.guide)?.guide;
+  const next=guide?`<div class="jd-guide">${sgLamp('listen')}<p>${sgEscape(guide)}</p></div>`:'';
+  return `<article class="jd"><div class="jd-meta">${sgEscape(meta)}<span>${sgEscape(WHO3[r.who])}</span></div><h2>${sgEscape(NS[r.i].name)}</h2>${loading?`<div class="jd-wait" role="status">${sgLamp('listen')}小小正在整理这次聊到的事…</div>`:rows||'<p class="jd-quiet">咱们可以再聊一会儿。刚才说到的，哪一句您想留下来？</p><button class="jd-add" data-act="jdAdd">自己写一句</button>'}${next}${!loading?originals(saved?r.utt:rawOf(r).map(sgEscape)):''}</article>${live&&!loading&&rows?'<p class="jd-note">只把勾选的要点存进手记。</p>':''}`;
  }
  function confirm(r,ok){
   const lines=rawOf(r),refs=new Set(ok.flatMap(x=>x.refs||[]));
@@ -3442,11 +3615,13 @@ const chatMedia=(()=>{
   const mime=file.type.toLowerCase();
   if(/svg|html|xml/.test(mime)||/\.(?:svgz?|html?|xml)$/i.test(file.name||''))return toast('请选择照片、视频或录音文件');
   if(file.size>({photo:32,audio:120,video:500}[kind])*1048576)return toast(`文件较大，请选择${{photo:32,audio:120,video:500}[kind]} MB 以内的${names[kind]}`);
-  const a={id:nid(),kind,file,url:URL.createObjectURL(file),allow:false,duration:0};urls.add(a.url);
+  const a={id:nid(),kind,file,url:'',allow:false,duration:0};
   const el=document.createElement(kind==='photo'?'img':kind);
   try{
-   if(kind==='photo'){await until(el,'load',()=>el.src=a.url);a.ratio=el.naturalWidth/el.naturalHeight}
-   else{
+   if(kind==='photo'){
+    Object.assign(a,await openPhoto(file,()=>{if(current()===draft&&id===picking)toast('正在本机转换照片…')}));urls.add(a.url);
+   }else{
+    a.url=URL.createObjectURL(file);urls.add(a.url);
     el.preload=kind==='video'?'auto':'metadata';el.playsInline=true;el.muted=true;
     await until(el,kind==='video'?'loadeddata':'loadedmetadata',()=>el.src=a.url);
     if(kind==='video'&&!el.videoWidth)throw Error('video');
@@ -3455,7 +3630,7 @@ const chatMedia=(()=>{
    }
    if(current()!==draft||id!==picking){release(a);return}
    release(draft.clip);draft.clip=a;render();
-  }catch{release(a);if(current()===draft&&id===picking)toast(`这份${names[kind]}打不开，请换个文件试试`)}
+  }catch(err){release(a);if(current()===draft&&id===picking)toast(kind==='photo'?photoProblem(err):`这份${names[kind]}打不开，请换个文件试试`)}
   finally{if(kind!=='photo'){el.removeAttribute('src');el.load()}}
  }
  function thumb(a){return a.kind==='audio'?icon('audio'):`<img alt="" src="${a.thumb||a.url}">${a.kind==='video'?icon('play'):''}`}

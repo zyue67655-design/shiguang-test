@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cix5TkV01bb0ENLbOPHwS2fx5Sz2nAjjV21oG/PBYB8=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8yI2o5EN9P8JfYlN7PSoiAWStJ2dF3XBL32osXC4jIU=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.55}
 .wrap{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:22px 18px;min-width:1000px}
@@ -1027,7 +1027,7 @@ function init(){
  return {day:sgDay(),
   fresh:false,mode:'daily',me:'王敏',call:'妈妈',aware:1,trustee:'王志明',
   members:[{n:'王敏',r:'女儿',role:'主照护者',av:'敏',tel:'138 0013 2210'},{n:'王志明',r:'老伴',role:'协管',av:'明',tel:'139 2216 0563'},{n:'王军',r:'儿子 · 在上海',role:'家人',av:'军',tel:'137 1188 4402'},{n:'小豆',r:'外孙',role:'还没加入',av:'豆',tel:''}],
-  records:[{d:'12/7',t:'20:10',by:'王敏',pain:1,sleep:1,mood:1,obs:[],note:''},{d:'12/8',t:'21:02',by:'王敏',pain:1,sleep:0,mood:1,obs:['吃得下'],note:''},{d:'12/9',t:'19:40',by:'王志明',pain:2,sleep:1,mood:2,obs:['嘴干'],note:''},{d:'今天',t:'06:40',by:'王志明',pain:1,sleep:2,mood:1,obs:['嘴干'],note:'夜里醒了两次，说口干，喂了几口温水又睡了'},{d:'今天',t:'09:30',by:'王敏',pain:1,sleep:1,mood:1,obs:['嘴干'],note:'接班时她精神还行，早上说想吃老家的藕夹'}],
+  records:[{d:'12/7',t:'20:10',by:'王敏',pain:1,sleep:1,mood:1,obs:[],note:''},{d:'12/8',t:'21:02',by:'王敏',pain:1,sleep:0,mood:1,obs:['吃得下'],note:''},{d:'12/9',t:'19:40',by:'王志明',pain:2,sleep:1,mood:2,obs:['嘴干'],note:''},{d:'今天',t:'06:40',by:'王志明',pain:1,sleep:2,mood:1,obs:['嘴干'],note:'夜里醒了两次，说口干，喂了几口温水又睡了',day:sgDay(-1),sampleYesterday:true},{d:'今天',t:'09:30',by:'王敏',pain:1,sleep:1,mood:1,obs:['嘴干'],note:'接班时她精神还行，早上说想吃老家的藕夹',morningSample:true,day:sgDay(-1),sampleYesterday:true}],
   alert:null,
   bookConf:'12/8 20:14',
   bookPend:[{i:4,o:'p',t:'怕冷，被子要厚一点，脚底放个暖水袋',d:'个人说明书 · 照护偏好',s:'self',by:'王敏',when:'12/9 21:10'},{i:2,o:'p',t:'想再去一次公园看菊花',d:'个人说明书 · 心愿',s:'self',by:'王志明',when:'今天 10:20'},{i:6,o:'fam',t:'下周日全家再商量一次鼻饲的事',d:'家庭说明书 · 待商议',s:'',by:'王敏',when:'今天 11:05'}],
@@ -1244,7 +1244,7 @@ ACT.saveRec=()=>{const d=S.draft;if(d.pain===null&&d.sleep===null&&d.mood===null
  back();toast('记下了，全家都能看到');xiaoAI.startDaily(r,hot);if(hot)alertDelay=setTimeout(()=>banner('疼痛提醒',`${S.call}今天${PAIN[r.pain]}，请及时联系医护团队`,'alert'),900)};
 SC.daylog={t:'',hd:()=>({t:S.call+'这几天'}),dt:()=>S.call+'这几天的记录',desc:'每一条都写着谁记的、什么时候记的。几个人轮着照顾，接手的人打开这里就知道这几天怎么样。',
  mic:()=>({label:'记录'+S.call+'的今天',run:()=>go('record')}),
- body:()=>S.records.slice().reverse().map(r=>`<div class="k"><div class="row sp"><b>${r.d} ${r.t}</b><span class="m">${r.by} 记录</span></div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="tagp${r.pain===3?' hot':''}">${PAIN[r.pain]}</span><span class="tagp">${r.sleepX||SLEEP[r.sleep]}</span><span class="tagp">心情${r.moodX||MOOD[r.mood]}</span>${r.obs.map(o=>`<span class="tagp">${o}</span>`).join('')}</div>${r.note?`<div class="m" style="margin-top:5px">${r.note}</div>`:''}</div>`).join('')};
+ body:()=>S.records.slice().reverse().map(r=>`<div class="k"><div class="row sp"><b>${recordDate(r)} ${r.t}</b><span class="m">${r.by} 记录</span></div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="tagp${r.pain===3?' hot':''}">${PAIN[r.pain]}</span><span class="tagp">${r.sleepX||SLEEP[r.sleep]}</span><span class="tagp">心情${r.moodX||MOOD[r.mood]}</span>${r.obs.map(o=>`<span class="tagp">${o}</span>`).join('')}</div>${r.note?`<div class="m" style="margin-top:5px">${r.note}</div>`:''}</div>`).join('')};
 function ensureAlert(){if(!S.alert){const r={d:'今天',t:'15:05',by:'王志明',pain:3,sleep:1,mood:2,obs:['嘴干'],note:''};S.records.push(r);S.alert={level:3,by:'王志明',t:'15:05',follower:null};S.msgs.unshift({t:'疼痛提醒',m:`${S.call}今天"很疼"，请及时联系医护团队`,go:'alert',read:0,time:'15:05'})}}
 SC.alert={t:'疼痛提醒',desc:'作用：家里有人记了"很疼"，或比前几天重很多时，提醒全家该找医生调一调止痛了，并让大家知道谁去联系，不用每个人都打一遍电话。APP 不给用药建议。',
  enter:()=>{ensureAlert();S.msgs.forEach(m=>{if(m.go==='alert')m.read=1})},
@@ -2136,7 +2136,17 @@ DLG[4][0][0]=sgCase(4,1).care+sgCase(4,1).act;DLG[4][1][0]='她怕冷，这条�
 
 
 // 今日卡片只从带日期的真实输入、已保存的记录和标明来源的示例读取。练习和助手回复不参与。
-const sgDay=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+const sgDay=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+function recordDate(r,today=sgDay()){
+ if(r.d!=='今天')return r.d;
+ const day=r.day||S.day;
+ if(day===today)return '今天';
+ const [y,month,dayNum]=day.split('-').map(Number),now=today.split('-').map(Number);
+ const diff=Math.round((Date.UTC(now[0],now[1]-1,now[2])-Date.UTC(y,month-1,dayNum))/86400000);
+ if(diff===1)return '昨天';
+ const [,m,d]=day.split('-');
+ return m+'/'+d;
+}
 const sgStamp=()=>({day:sgDay(),order:S._seq=Math.max(Date.now(),(S._seq||0)+1)});
 const sgEvent=(text,source,i,cid,who)=>({text,source,i,cid,who,t:now(),...sgStamp()});
 function sgDecode(s){const e=document.createElement('textarea');e.innerHTML=String(s).replace(/</g,'&lt;');return e.value}
@@ -2206,7 +2216,12 @@ function sgFollow(raw,i,j,prior){const base=sgDecide(raw,i,j);if(base.urgent)ret
  if(a===4&&b===0&&/呛|咽不下/.test(raw))k=0;
  if(k<0)return base;
  const money=a===5&&b===0&&k===1,care=money?'她惦记费用，您也在为一家人盘算。可以先听她说最担心哪一笔，约好一起问清楚。':x.care,action=x.answers[k][1];return {i:a,j:b,title:money?'她心里惦记的那笔费用':x.title,care,action,reply:'可以试着这样接她的话。\n“'+action+'”\n'+(money?'先把她最想问的那笔费用记下来，不用现在就给出答案。':x.avoid)}}
-function sgSeed(){if(S.blank||S.fresh)return [];return [['d2','09:48','妈妈今天又翻出西湖边的合影，一边看一边笑。','西湖边的合影'],['d1','08:15','我昨晚守夜，今天有点撑不住，想让哥哥来接班。','想找人接一会儿班']].map(([id,t,text,topic])=>({id,kind:'talk',topic,from:'示例对话',ic:'lamp',when:'今天 '+t,step:0,msgs:[{w:'u',t:text,event:{text,t,source:'示例对话',day:S.day,order:id==='d1'?815:948,cid:id}},{w:'x',t:sgDecide(text).reply}]}))}
+function sgSeed(){
+ if(S.blank||S.fresh)return [];
+ const nights=[5,4.5,5];
+ const rest='这三晚我分别睡了 '+nights.join('、')+' 个小时，今天有点撑不住，想让哥哥来接班。';
+ return [['d2','09:48','妈妈今天又翻出西湖边的合影，一边看一边笑。','西湖边的合影'],['d1','08:15',rest,'想找人接一会儿班']].map(([id,t,text,topic])=>({id,kind:'talk',topic,from:'示例对话',ic:'lamp',when:'今天 '+t,step:0,msgs:[{w:'u',t:text,event:{text,t,...(id==='d1'?{nights}:{}),source:'示例对话',day:S.day,order:id==='d1'?815:948,cid:id}},{w:'x',t:sgDecide(text).reply}]}))
+}
 // 记事请求和事项分开处理。只从当前会话中用户自己说过的话生成草稿。
 const todoCommand=/(?:请(?:你|您)?|麻烦你?)?(?:帮我|给我)?(?:记(?:一下|下来|上|下|一笔)?(?:为|成|到|在|作)?(?:一?个|一?条)?[待代]办(?:事项|清单)?|提醒我)|(?:请你?|麻烦你?)?(?:帮我|给我)(?:[加建计寄]?(?:一?个|一?条)[待代]办(?:事项)?|记(?:一下|下来|上|下|一笔|住)?)/;
 const todoTrim=s=>s.replace(/^[\s，,。！!：:、]+|[\s，,。！!、]+$/g,'');
@@ -2301,7 +2316,7 @@ function chatSay(c){if(!S._typed){if(c.msgs.some(m=>m.event&&m.event.source!=='�
  const draft=todoReply(c,raw,v);if(draft){event.skip=true;msg={w:'x',todoTurn:true,...draft}}
  c.msgs.push(user,msg);S.chat[c.id]=c.msgs;touch(c)}
 function sgRecordText(r){const arr=[];if(r.note)arr.push(sgDecode(r.note));if(!r.note||r.has){if(r.has?.pain!==false)arr.push(PAIN[r.pain]);if(r.has?.sleep!==false)arr.push(sgDecode(r.sleepX||SLEEP[r.sleep]));if(r.has?.mood!==false)arr.push('心情'+sgDecode(r.moodX||MOOD[r.mood]));arr.push(...r.obs.map(sgDecode))}return arr.join('，')}
-function letterEvents(){const today=sgDay(),events=[];if(!S.fresh){S.records.forEach((r,k)=>{if(r.d!=='今天'||(r.day||S.day)!==today)return;const text=dayRecordText(r);if(text)events.push({text,source:r.demo?'模拟照护':r.by+'记录',t:r.t,order:r.order||Number(r.t.replace(':','')),go:'daylog',id:'r'+k,by:r.by,demo:!!r.demo,requestedDaily:!!r.requestedDaily,lowMood:!!r.has?.mood&&r.mood===2,high:r.has?.pain!==false&&r.pain===3})});
+function letterEvents(){const today=sgDay(),events=[];if(!S.fresh){const reportDay=S.records.some(r=>recordDate(r,today)==='今天')?'今天':'昨天';S.records.forEach((r,k)=>{if(recordDate(r,today)!==reportDay)return;const text=dayRecordText(r);if(text)events.push({text,source:r.demo?'模拟照护':r.by+'记录',t:r.t,order:r.order||Number(r.t.replace(':','')),go:'daylog',id:'r'+k,by:r.by,d:r.d,day:r.day,demo:!!r.demo,requestedDaily:!!r.requestedDaily,lowMood:!!r.has?.mood&&r.mood===2,high:r.has?.pain!==false&&r.pain===3})});
  for(const c of convs()){for(const m of [...(c.rec?.msgs||c.msgs||[]),...(c.rec?.confirmed||[])]){const e=m.event;if(m.w==='u'&&e&&e.day===today&&!e.skip&&!e.draft&&!quietReply(e.text)&&(!instructionOnly(e.text)||letterMedical(e.text)||sgDecide(e.text).urgent))events.push({...e,go:c.kind==='node'?'nchat':'chat',params:{cid:c.id,i:c.i},id:'c'+e.order})}}
  for(const t of myTodos()){if(t.day===today&&t.order&&!t.done)events.push({text:sgDecode(t.t),t:t.at||'',source:'我的待办',order:t.order,go:'todo',id:'t'+t.id,task:true})}
  const f=S.form;if(f.mark?.day===today&&(f.choices.some(a=>a!==null)||f.note.trim()))events.push({...f.mark,text:sgWishState(),source:'原文选读',go:'formrev',id:'wish',wish:true})}
@@ -2309,7 +2324,7 @@ function letterEvents(){const today=sgDay(),events=[];if(!S.fresh){S.records.for
  out.push({...e,...d,art:/藕夹/.test(e.text)?'cook':/合影|西湖/.test(e.text)?'couple':d.i>=0?'n'+d.i:'emp1'})}
  return out;
 }
-SC.daylog.body=()=>S.records.slice().reverse().map(r=>`<div class="k"><div class="row sp"><b>${r.d} ${r.t}</b><span class="m">${sgEscape(r.by)}${r.demo?' · 模拟语音':''}</span></div><div class="row" style="gap:6px;margin-top:7px;flex-wrap:wrap">${[r.has?.pain===false?null:PAIN[r.pain],r.has?.sleep===false?null:r.sleepX||SLEEP[r.sleep],r.has?.mood===false?null:'心情'+(r.moodX||MOOD[r.mood]),...r.obs].filter(Boolean).map(v=>`<span class="tagp">${v}</span>`).join('')}</div>${r.note?`<p class="day-text">${r.note}</p>`:''}</div>`).join('')||'<div class="empty">还没有照护记录</div>';
+SC.daylog.body=()=>S.records.slice().reverse().map(r=>`<div class="k"><div class="row sp"><b>${recordDate(r)} ${r.t}</b><span class="m">${sgEscape(r.by)}${r.demo?' · 模拟语音':''}</span></div><div class="row" style="gap:6px;margin-top:7px;flex-wrap:wrap">${[r.has?.pain===false?null:PAIN[r.pain],r.has?.sleep===false?null:r.sleepX||SLEEP[r.sleep],r.has?.mood===false?null:'心情'+(r.moodX||MOOD[r.mood]),...r.obs].filter(Boolean).map(v=>`<span class="tagp">${v}</span>`).join('')}</div>${r.note?`<p class="day-text">${r.note}</p>`:''}</div>`).join('')||'<div class="empty">还没有照护记录</div>';
 SC.xx.after=()=>{if(getConv(S.xxCur)?.kind==='free')sg('scr').scrollTop=0};
 
 // 四个主题各占一个位置。卡片的出处只来自本地事件，话术本身不会成为下一轮的事实。
@@ -2478,22 +2493,47 @@ function priorityDaily(r,call){
  }
  return letterMake(0,[r],title,body,'n4',letterPairs.log,{priority:true,urgent:!!r.urgent});
 }
-function letterDaily(all,records,call,me){
- const make=(refs,title,care,art='open1',link=letterPairs.log)=>letterMake(0,refs,title,care,art,link);
- const recent=records.filter(r=>r.urgent||!r.hidden&&!soundCheck(r.text)),latest=recent[0],prev=recent[1];
- if(latest&&letterPriority(latest))return priorityDaily(latest,call);
- if(!latest){
-  const task=all.find(e=>e.task&&!e.urgent&&!e.hidden);
-  if(task)return make([task],'还有一件事，\n放在待办里了',sgShort(task.text,34),'n1',letterPairs.todo);
-  return make([],'今天过得怎么样？','要是有些累了，就在这儿歇一会儿吧。我陪您。','open2',letterPairs.rest);
+function dailySnapshot(latest,call){
+ const r=S.records[Number(latest.id.slice(1))];
+ const show=(k,v)=>r.has?.[k]===false||!v?'':sgDecode(v);
+ const metrics=[
+  ['疼痛',show('pain',PAIN[r.pain])],
+  ['睡眠',show('sleep',r.sleepX||SLEEP[r.sleep])],
+  ['心情',show('mood',r.moodX||MOOD[r.mood])]
+ ];
+ const history=S.records.slice(0,S.records.indexOf(r)+1)
+  .filter(x=>x.has?.pain!==false&&Number.isInteger(x.pain)&&PAIN[x.pain]).slice(-4)
+  .map(x=>({date:recordDate(x),time:x.t,value:x.pain}));
+ const pain=history.at(-1)?.date===recordDate(r)?history:[];
+ const obs=r.obs.map(sgDecode);
+ const note=r.note&&latest.text.startsWith(sgDecode(r.note))?sgDecode(r.note):'';
+ const line=xiaoAI.dailyLine(latest);
+ let title=call+'的近况',detail=note;
+ if(line){
+  title=line.quote&&latest.text.includes(line.quote)?line.quote:title;
+  detail=line.text;
+ }else if(r.morningSample){
+  title=call+'精神还行';
+  detail='早上说想吃老家的藕夹。';
+ }else if(!note&&metrics[0][1]&&pain.length>1){
+  const change=pain.at(-1).value-pain.at(-2).value;
+  title=change>0?'比上次疼一些':change<0?'这次没那么疼了':'疼痛和上次一样';
  }
+ const selected=metrics.filter(([,v])=>v).map(([l,v])=>l+' · '+v).concat(obs);
+ const summary=selected.concat(detail||[]).join('，');
+ const original={...latest,text:selected.concat(note||[]).join('，')};
+ return letterMake(0,[original],title,summary,'open1',letterPairs.log,{
+  snapshot:{metrics,obs,detail,pain},aiDaily:!!line
+ });
+}
+function letterDaily(records,call,me){
+ const latest=records.find(r=>r.urgent||!r.hidden&&!soundCheck(r.text));
+ if(!latest)return letterMake(0,[],'今天还没有记录','疼不疼、睡得怎么样，先记一项就好。','open2',letterPairs.record);
+ if(letterPriority(latest))return priorityDaily(latest,call);
+ if(/^r\d+$/.test(latest.id))return dailySnapshot(latest,call);
+ // The separate story previews contain only written observations.
+ const make=(refs,title,care,art)=>letterMake(0,refs,title,care,art,letterPairs.log);
  const t=latest.text,own=latest.by===me;
- const note=xiaoAI.dailyLine(latest);
- if(note){const title=note.quote&&t.includes(note.quote)?note.quote:dailyDetail(t);return {...make([latest],title||'今天，想跟您说',note.text,'open1'),aiDaily:true}}
- if(own&&me==='王敏'&&call==='妈妈'&&prev?.by==='王志明'&&/夜里醒了两次，说口干/.test(prev.text)&&/早上(?:妈妈)?说想吃老家的藕夹/.test(t)){
-  const night=/喂了几口温水又睡了/.test(prev.text)?'夜里她说口干，喝了几口温水又睡着了。':'夜里她醒了两次，说口干。';
-  return make([latest,prev],'妈妈今早说，\n想吃老家的藕夹',night+'您和爸爸惦记着她舒不舒服，也记得她爱吃什么。');
- }
  const fact=sgShort(t.trim().replace(/[。！!，,\s]+$/u,''),46),when=latest.t?`${latest.t} · `:'';
  const report=(title,words,art='n0')=>make([latest],title,words,art);
  if(/^(?:我来接班|我来换班|我接班了|我已经接班)/.test(t)&&!own)return report('家人来接班了',`${latest.by}说，“${fact}。”`,'open2');
@@ -2511,6 +2551,10 @@ function letterDaily(all,records,call,me){
 function letterMood(all,done){
  const x=all.find(e=>e.feel&&!e.urgent&&!e.high&&!letterMedical(e.text)),stamp=done[0]?.order||0;
  if(done.length>=3&&stamp>(x?.order||0))return letterMake(1,done,'忙完这几件事，\n先坐坐吧',`今天您已经做完了 ${done.length} 件待办。不急的事先放放，给自己留几分钟吧。`,'mem',letterPairs.rest);
+ if(x?.nights?.length){
+  const hours=x.nights;
+  return letterMake(1,[x],'守了一夜，\n您也歇一会儿吧','总要留一只耳朵听着动静，很难睡踏实。今晚问问哥哥，能不能换他来守夜？','mem',letterPairs.talk,{nights:hours,quiet:true});
+ }
  if(!x)return letterMake(1,[],'今天的您，\n过得怎么样？','想说的话，我在听。要是只想安静一会儿，我们就坐一会儿。','mem',letterPairs.rest);
  const [title,body]=letterFeelingCopy(x.feel,x.text),quiet=['night','sleep','tired','double','meetings','busy'].includes(x.feel);
  return letterMake(1,[x],title,body,quiet?'mem':x.feel==='happy'||x.feel==='light'?'n2':'emp2',quiet?letterPairs.rest:letterPairs.talk,{quiet});
@@ -2518,12 +2562,17 @@ function letterMood(all,done){
 function letterTalk(all,call){
  const x=all.find(e=>e.topicForCard===2);
  const make=(title,body,art,link,opener='')=>letterMake(2,x?[x]:[],title,body,art,link,{opener});
+ if(x?.source==='示例对话'&&x.cid==='d2'&&call==='妈妈'){
+  const [title,,book]=HOW[1][0];
+  const ref={source:book,text:HOW[1][0][1]};
+  return letterMake(2,[ref],title.replace('"','\n“').replace('"','”'),'先别急着说“怎么会”，听听她在担心什么。','n5',['看全文','card',{seg:1,k:0}],{book,opener:'“您是担心我们太累了吗？”'});
+ }
  if(!x)return make('安静坐在一起，\n也很好','两个人一起听听窗外的声音，也是在陪伴。','open0',talkLink());
  const t=x.text,ma=call==='妈妈'?'妈，':'';
  if(x.preference)return make(x.preference.title,x.preference.care,x.preference.art,letterPairs.talk);
  if(x.wish)return make('读到这儿，\n就可以停一停','今天读到的地方还在，什么时候想接着聊都行。','n1',letterPairs.draft);
  if(/花光|医药费|花钱|费用|经济/.test(t))return make('钱的事，\n不用一下说清','说起这笔花销，您也可以有拿不准的地方。','n5',talkLink(5,0),'“哪笔花销最让您发愁？”');
- if(/拖累|负担|连累/.test(t))return make('听她说怕拖累家里','这么重的一句话，一时接不上也没关系。','n5',talkLink(5,0),`“${ma}我在听呢。您最担心的是什么？”`);
+ if(/拖累|负担|连累/.test(t))return make('听到“怕拖累你们”','先别急着说“怎么会”，试着问问对方。','n5',talkLink(5,0),`“${ma}您是担心我们太累了吗？”`);
  if(/不想聊|不愿意聊|不想谈|不吉利/.test(t))return make('想停的时候，\n就停在这里','哪天想再说了，再慢慢聊。','open0',talkLink(0,2),'“好，那咱们先不说这个。”');
  if(/老同事|老朋友|想见|探望/.test(t))return make('想见一面，\n不急着约时间','有时候，提起一个人，只是想说说从前。','n5',talkLink(2,1),'“要不要先听听对方的声音？”');
  if(/合影|照片|相册|西湖/.test(t)){
@@ -2543,6 +2592,11 @@ function letterCare(all,call){
  const make=(head,body,art='n4',link=letterPairs.info,extra)=>letterMake(3,x?[x]:[],head,body,art,link,extra);
  if(!x)return make('不确定的时候，\n可以先问问','“这样坐着舒服吗？”有时候，先听听对方怎么说，就不用自己反复猜了。','n4');
  const t=x.text,log=x.go==='daylog'?letterPairs.log:letterPairs.talk;
+ const morning=all.find(e=>e.morningSample);
+ if(morning&&x.go==='daylog'&&/夜里醒了两次，说口干，喂了几口温水又睡了/.test(t)&&x.order<morning.order){
+  const times=[[x.t,'夜里醒了两次，说口干。'],[morning.t,'接班时，王敏也记下了嘴干。']];
+  return letterMake(3,[{...morning,text:morning.text+'，嘴干'},x],'两次记录里\n都提到了嘴干','下次'+call+'再说口干，可以记下什么时候开始的、怎样会舒服些。换班时，家里人也能接着留意。','n4',['补一条记录','record'],{times});
+ }
  if(x.preference)return make(x.preference.title,x.preference.care,x.preference.art,log);
  if(x.urgent||x.high||letterMedical(t))return make(x.urgent?x.title:x.high?'她说很疼，\n请及时联系医护':x.title,x.care,'n4',['查看详情','why'],{urgent:!!x.urgent,priority:letterPriority(x),action:x.action});
  if(/(?:口干|嘴干|嘴巴干)/.test(t)&&!/没有口干|不再口干|不口干|嘴不干/.test(t)){
@@ -2575,10 +2629,11 @@ function letterProject(events,finished=[],call='妈妈',me='王敏'){
   else e.topicForCard=null;
   return e;
  }).sort((a,b)=>b.order-a.order);
- const records=all.filter(e=>e.go==='daylog'),cards=[letterDaily(all,records,call,me),letterMood(all,finished),letterTalk(all,call),letterCare(all,call)];
- const newest=all.find(e=>e.topicForCard!=null),initial=cards[1].quiet&&newest?.source==='示例对话';
- const showDaily=newest?.requestedDaily&&cards[0].id===newest.id;
- const focus=showDaily?0:cards[3].priority?3:initial||finished.length>=3&&finished[0].order>(newest?.order||0)?1:newest?.topicForCard??0;
+ const records=all.filter(e=>e.go==='daylog'),cards=[letterDaily(records,call,me),letterMood(all,finished),letterTalk(all,call),letterCare(all,call)];
+ const newest=all.find(e=>e.topicForCard!=null);
+ const showDaily=newest?.go==='daylog'&&cards[0].id===newest.id;
+ const focus=cards[3].priority?3:showDaily?0:finished.length>=3&&finished[0].order>(newest?.order||0)?1:
+  newest?.source==='示例对话'?0:newest?.topicForCard??0;
  return {cards,focus,signature:sgDay()+'|'+all.map(e=>e.id+'@'+e.order).join(',')+'|'+finished.map(e=>e.id+'@'+e.order).join(',')};
 }
 function letterState(){
@@ -2588,11 +2643,53 @@ function letterState(){
 function sgToday(){return letterState().cards}
 const sgXs=()=>sgToday().map((c,k)=>[letterNames[k],sgEscape(c.title.replace('\n','')),sgEscape(sgShort(c.care,22)),['home','lamp','jf','help'][k],k,'c'+(k+1)]);
 ACT.xxCard=k=>{const x=sgToday()[k],c=getConv(S.xxCur)||newFree();c.kind='talk';c.ic='lamp';c.topic=letterNames[k]+' · '+x.title.replace('\n','');c.from='今日卡片';c.scI=x.i;c.scJ=x.j;c.msgs.push({w:'x',pose:sgLampPose(x),t:sgEscape(x.care+(x.action?'\n'+x.action:''))});S.chat[c.id]=c.msgs;touch(c);render(true)};
-const letterHead=(c)=>sgEscape(c.title).replace('\n','<br>');
-function letterContent(c){return `${c.priority?'':`<div class="letter-art art-${c.art}"><img alt="" draggable="false" src="${IMG[c.art]}"></div>`}<h2>${letterHead(c)}</h2><p>${sgEscape(c.care)}</p>`}
-function letterFace(c,k){
- return `<article class="letter tone-${k}${c.priority?' important':''}" role="tabpanel" id="theme-panel-${k}" aria-labelledby="theme-tab-${k}"><div class="letter-note"${A('sgCard',k)}>${letterContent(c)}</div><footer>${c.empty?`<span class="letter-unsaid">${sgIcon('leaf')}随时都可以</span>`:`<button class="letter-source"${A('sgCard',k)}>${c.priority?'查看出处':'为什么这样说'}${sgIcon('next')}</button>`}<button class="letter-go"${A('letterGo',k)}>${c.link[0]}${sgIcon('right')}</button></footer></article>`;
+function painChart(rows){
+ if(rows.length<2)return '';
+ const title='近 '+rows.length+' 次疼痛';
+ const points=rows.map(p=>p.date+' '+p.time+' '+PAIN[p.value]).join('，');
+ return `<div class="pain-chart" role="img" aria-label="${sgEscape(title+'，'+points)}">
+  <div class="pain-series">${rows.map(p=>`<span title="${sgEscape(p.date+' '+p.time+' '+PAIN[p.value])}"><i style="height:${5+p.value*7}px"></i>${sgEscape(p.date==='今天'?p.time:p.date)}</span>`).join('')}</div>
+  <span>${title}</span></div>`;
 }
+function snapshotBody(s){
+ const cells=s.metrics.map(([label,value])=>`<div><dt>${label}</dt><dd${value?'':' class="not-entered"'}>${sgEscape(value||'未记录')}</dd></div>`).join('');
+ const obs=s.obs.length?`<span class="observed">${sgEscape(sgShort(s.obs.join('、'),22))}</span>`:'';
+ const note=s.detail?sgEscape(sgShort(s.detail,50)):'';
+ return `<dl class="patient-state">${cells}</dl>${note||obs?`<p class="daily-detail">${obs}${note}</p>`:''}${painChart(s.pain)}`;
+}
+function sleepChart(nights){
+ return `<div class="sleep-chart" role="group" aria-label="您最近三晚的睡眠">${nights.map((hours,i)=>{
+  const date=new Date();date.setDate(date.getDate()-nights.length+i);
+  return `<div><span>${date.getMonth()+1}/${date.getDate()}</span><span class="sleep-track"><i style="width:${Math.min(100,hours/8*100)}%"></i></span><b>${hours} 小时</b></div>`
+ }).join('')}</div>`;
+}
+function sourceLabel(c){
+ if(c.empty)return c.theme===0?'关于日报':'关于这句问候';
+ if(c.priority)return '查看出处';
+ if(c.theme===0)return '本次记录';
+ if(c.nights)return '查看睡眠记录';
+ return '为什么这样说';
+}
+
+const letterHead=(c)=>sgEscape(c.title).replace('\n','<br>');
+function letterContent(c){
+ const art=c.priority?'':`<div class="letter-art art-${c.art}"><img alt="" draggable="false" src="${IMG[c.art]}"></div>`;
+ const stamp=c.d==='今天'?recordDate(c):c.d||'今天';
+ const tag=c.snapshot?`${stamp} ${c.t} · ${c.by}记录`:c.theme===0&&!c.empty&&!c.priority?`${stamp} ${c.t}`:c.book?'今天学一句':'';
+ const lead=tag?`<div class="topic-time">${sgEscape(tag)}</div>`:'';
+ const head=`<h2>${letterHead(c)}</h2>`;
+ const quote=c.opener?`<blockquote>${sgEscape(c.opener)}</blockquote>`:'';
+ const timeline=c.times?`<div class="care-times">${c.times.map(([time,text])=>`<div><b>${sgEscape(time)}</b> ${sgEscape(text)}</div>`).join('')}</div>`:'';
+ const body=c.snapshot?snapshotBody(c.snapshot):`${timeline}<p>${sgEscape(c.care)}</p>${quote}`;
+ return art+lead+head+body;
+}
+function letterFace(c,k){
+ const left=c.book?`<span class="letter-unsaid">${sgEscape(c.book)}</span>`:
+  c.empty?`<span class="letter-unsaid">${sgIcon('leaf')}${k===0?'家人都可以记':'随时都可以'}</span>`:
+  `<button class="letter-source"${A('sgCard',k)}>${sourceLabel(c)}${sgIcon('next')}</button>`;
+ return `<article class="letter tone-${k}${c.priority?' important':''}" role="tabpanel" id="theme-panel-${k}" aria-labelledby="theme-tab-${k}"><div class="letter-note"${A('sgCard',k)}>${letterContent(c)}</div><footer>${left}<button class="letter-go"${A('letterGo',k)}>${c.link[0]}${sgIcon('right')}</button></footer></article>`;
+}
+
 function sgHome(){const tasks=S.fresh?[]:myTodos().filter(t=>!t.done);const {cards,focus,signature}=letterState();
  if(S.letterView?.signature!==signature)S.letterView={signature,k:focus};
  const active=S.letterView.k,hot=S.alert&&!S.alert.follower,step=S.blank&&!S.records.length?0:recNode();const todo=`${sgH('今日待办','全部',G('todo'))}<div class="sg-tasks day-tasks">${hot?`<div class="red"${G('alert')}>${sgIcon('alert')}疼痛提醒 · 等待家人跟进 ${CHEV}</div>`:''}${tasks.slice(0,hot?1:2).map(t=>`<div${A('toggleTodo',t.id)}><span class="ck"></span><span class="sg-txt">${t.t}${PV(t)}</span><small>${t.when}</small></div>`).join('')}${S.blank&&!tasks.length?`<div${A('invite')}>${sgIcon('family')} 邀请家人一起照顾 ${CHEV}</div>`:!tasks.length?`<div>${sgIcon('check')}今天的事都做完了</div>`:''}<div class="day-rec"${G('node',{i:step})}><img src="${IMG['n'+step]}" alt=""><span><small>今天可以看看</small><b>${NS[step].name}</b></span>${sgIcon('next')}</div></div>

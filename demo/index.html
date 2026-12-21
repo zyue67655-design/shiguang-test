@@ -574,6 +574,20 @@ dialog{border:none;border-radius:25px;width:min(440px,92vw);max-height:86dvh;pad
 @media(hover:hover){.letter-go:hover,.letter-source:hover,.letter-heading button:hover,.letter-links button:hover{text-decoration:underline;text-underline-offset:4px}.letter-tabs button:hover{color:var(--qing)}.board-scenes button[aria-pressed=false]:hover{background:#e6eee7}}
 @media(prefers-reduced-motion:reduce){.letter-deck *,.board-inner *{scroll-behavior:auto;transition:none;animation:none}}
 
+.letter-note:has(.patient-state) .letter-art{height:86px;width:48%}
+.letter-note:has(.patient-state) h2{min-height:auto;margin:2px 0 8px;font-size:22px;line-height:1.35;letter-spacing:.015em}
+.patient-state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:0}
+.patient-metric{min-width:0;display:flex;flex-direction:column;gap:4px;justify-content:center;padding:9px 8px;border:1px solid #ffffffb8;border-radius:13px;background:#ffffffbf;color:#283e35;overflow:hidden}
+.patient-label{font-size:12px;line-height:1.3;color:#607568}
+.patient-metric strong{display:block;min-width:0;font:600 16px/1.32 var(--song);color:#29483b;overflow-wrap:anywhere}
+.daily-note{display:flex;align-items:flex-start;gap:7px;margin:11px 0 0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--accent) 14%,transparent);font-size:14px;line-height:1.56;color:#405b4d;min-width:0}
+.daily-note-text{min-width:0;overflow-wrap:anywhere}
+.observed{flex:none;padding:2px 8px;background:#d8e9dc;color:#2e5645;font-size:12px;font-weight:600;line-height:1.4;border-radius:8px;white-space:nowrap}
+.pain-history{display:flex;align-items:baseline;gap:8px;min-width:0;margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--accent) 10%,transparent);font-size:11.5px;line-height:1.45;color:#708176}
+.pain-history-label{flex:none;color:#5b7565;font-weight:600}
+.pain-history-list{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+@container deck (max-width:366px){.patient-state{gap:6px}.patient-metric{padding:8px 5px}.patient-label{font-size:11px}.patient-metric strong{font-size:15px}.daily-note{font-size:13.5px}.pain-history{font-size:11px}}
+
 /* 保留原有按钮和文字的点击区域。图片只作视觉呈现。 */
 .sg-lamp{display:inline-block;vertical-align:middle;object-fit:contain;flex:none;width:1.32em;height:1.32em;pointer-events:none;user-select:none}
 .sg-lamp.xx-face{display:block;width:33px;height:33px;border-radius:50%;background:#fff2d7}
@@ -2652,10 +2666,12 @@ function painChart(rows){
   <span>${title}</span></div>`;
 }
 function snapshotBody(s){
- const cells=s.metrics.map(([label,value])=>`<div><dt>${label}</dt><dd${value?'':' class="not-entered"'}>${sgEscape(value||'未记录')}</dd></div>`).join('');
+ const cells=s.metrics.filter(([,value])=>value).map(([label,value])=>`<div class="patient-metric" role="listitem"><span class="patient-label">${sgEscape(label)}</span><strong>${sgEscape(value)}</strong></div>`).join('');
  const obs=s.obs.length?`<span class="observed">${sgEscape(sgShort(s.obs.join('、'),22))}</span>`:'';
- const note=s.detail?sgEscape(sgShort(s.detail,50)):'';
- return `<dl class="patient-state">${cells}</dl>${note||obs?`<p class="daily-detail">${obs}${note}</p>`:''}${painChart(s.pain)}`;
+ const note=s.detail?`<span class="daily-note-text">${sgEscape(sgShort(s.detail,50))}</span>`:'';
+ const facts=obs||note?`<div class="daily-note">${obs}${note}</div>`:'';
+ const history=s.pain?.length>1?`<div class="pain-history"><span class="pain-history-label">疼痛记录</span><span class="pain-history-list">${s.pain.map(p=>sgEscape(`${p.date} ${p.time} ${PAIN[p.value]}`)).join(' · ')}</span></div>`:'';
+ return `<div class="patient-state" role="list">${cells}</div>${facts}${history}`;
 }
 function sleepChart(nights){
  return `<div class="sleep-chart" role="group" aria-label="您最近三晚的睡眠">${nights.map((hours,i)=>{

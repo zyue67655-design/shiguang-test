@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dwVSAEoH+FYmoGz/GhSJQ34/jsTtflkV7l1TOrEkXnE=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PcEjCH8NcaNjX+fd7JiFkdAV40MrO3b6/w0ZCfFoMdM=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.55}
 .wrap{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:22px 18px;min-width:1000px}
@@ -588,6 +588,7 @@ dialog{border:none;border-radius:25px;width:min(440px,92vw);max-height:86dvh;pad
 .pain-history-list{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 @container deck (max-width:366px){.patient-state{gap:6px}.patient-metric{padding:8px 5px}.patient-label{font-size:11px}.patient-metric strong{font-size:15px}.daily-note{font-size:13.5px}.pain-history{font-size:11px}}
 
+.patient-warm{margin:2px 0 0;font-size:15.5px;line-height:1.82;letter-spacing:.012em;color:var(--letter-ink);text-wrap:pretty;overflow-wrap:anywhere}.letter-note:has(.patient-warm) h2{min-height:auto;margin:2px 0 13px}.patient-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:16px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--accent) 12%,transparent);font-size:11.5px;line-height:1.5;color:color-mix(in srgb,var(--letter-ink) 62%,#fff)}.patient-meta span{white-space:nowrap}.patient-meta span+span:before{content:'·';margin-right:10px;color:color-mix(in srgb,var(--accent) 45%,transparent)}
 /* 保留原有按钮和文字的点击区域。图片只作视觉呈现。 */
 .sg-lamp{display:inline-block;vertical-align:middle;object-fit:contain;flex:none;width:1.32em;height:1.32em;pointer-events:none;user-select:none}
 .sg-lamp.xx-face{display:block;width:33px;height:33px;border-radius:50%;background:#fff2d7}
@@ -752,6 +753,30 @@ dialog{border:none;border-radius:25px;width:min(440px,92vw);max-height:86dvh;pad
 .phone #scr.hasmic:has(~ .cm-compose){padding-bottom:12px;bottom:calc(84px + var(--safe))}.phone #scr.hasmic:has(~ .cm-full){bottom:calc(165px + var(--safe))}.phone[data-screen=nchat] .cmpact{bottom:calc(86px + var(--safe))}.phone[data-screen=nchat] .cmpact:has(~ .cm-full){bottom:calc(166px + var(--safe))}.phone[data-screen=nchat] #scr.hasmic:has(~ .cm-compose){padding-bottom:12px}.phone[data-screen=nchat] #scr.hasmic:has(~ .cmpact){bottom:calc(126px + var(--safe))}.phone[data-screen=nchat] #scr.hasmic:has(~ .cmpact):has(~ .cm-full){bottom:calc(207px + var(--safe))}
 @media(max-width:355px){.phone .cm-compose .csend{padding:0 10px}.phone .compose.cm-compose{gap:4px}.cm-draft{gap:6px}.phone .cm-compose button.cm-thumb{width:50px;height:54px}.cm-opt{font-size:12px;gap:4px}.phone .cm-compose .cm-info .cm-title{font-size:14px}}
 @media(max-width:364px){.phone[data-screen=chat] .hd .hr .hbtn[data-act=xxNew] em{display:none}}
+
+/* 卡片排版修订：按内容自然收缩，正文优先，摘要退后。 */
+.letter-deck #hc{align-items:flex-start;height:auto;transition:height .22s ease}
+.letter-deck #hc>.letter{align-self:flex-start;min-height:0;height:auto}
+.letter-home{display:block!important;min-height:0!important}
+.letter-home .letter-deck{display:block!important;min-height:0!important;padding-bottom:0!important}
+.letter-home .letter-note{display:block!important;flex:none!important;justify-content:initial!important;gap:0!important;padding:19px 19px 0!important}
+.letter-home .letter-note h2{width:74%;min-height:0!important;margin:4px 0 12px!important;font-size:clamp(21px,5.7vw,25px)!important;line-height:1.38!important}
+.letter-home .letter-note p{font-size:15px!important;line-height:1.78!important;max-width:95%}
+.letter-home .letter-art{height:128px!important;width:51%!important;opacity:.78}
+.letter-home .letter footer{margin:13px 19px 5px!important;min-height:43px!important}
+.letter-home .letter-tabs{margin-bottom:9px}
+.letter-home .patient-warm{font-size:16px!important;line-height:1.78!important;max-width:95%;margin:0!important}
+.letter-home .patient-meta{margin-top:18px;padding-top:10px;font-size:11.5px;line-height:1.5;opacity:.72}
+.letter-home .patient-meta span{white-space:nowrap}
+.letter-home .patient-meta span+span:before{margin-right:8px}
+.letter-home .letter:has(.patient-warm) footer{margin-top:12px!important}
+.letter-home .letter:has(.patient-warm) .letter-art{height:118px!important;opacity:.7}
+@media(max-width:366px){
+ .letter-home .letter-note{padding:17px 16px 0!important}
+ .letter-home .letter-note h2{width:78%;font-size:21px!important}
+ .letter-home .letter-note p,.letter-home .patient-warm{font-size:14.5px!important;line-height:1.72!important}
+ .letter-home .letter footer{margin-inline:16px!important}
+}
 </style>
 </head><body>
 <div class="sg-scene" aria-hidden="true"></div>
@@ -2522,22 +2547,25 @@ function dailySnapshot(latest,call){
  const obs=r.obs.map(sgDecode);
  const note=r.note&&latest.text.startsWith(sgDecode(r.note))?sgDecode(r.note):'';
  const line=xiaoAI.dailyLine(latest);
- let title=call+'的近况',detail=note;
- if(line){
+ let title=call+'的近况',warm=note||'这一笔照护记录，先替您留在这里。';
+ if(r.morningSample){
+  title=call+'还惦记着\n老家的味道';
+  warm='早上她说想吃藕夹。能说出想吃什么，是今天的一点好消息。您也记得吃口热的。';
+ }else if(line){
   title=line.quote&&latest.text.includes(line.quote)?line.quote:title;
-  detail=line.text;
- }else if(r.morningSample){
-  title=call+'精神还行';
-  detail='早上说想吃老家的藕夹。';
- }else if(!note&&metrics[0][1]&&pain.length>1){
+  warm=line.text;
+ }else if(/夜里醒|半夜醒|一宿没睡|几乎没睡|没睡好/.test(note)){
+  title='夜里没睡踏实';
+  warm='她夜里醒了。有人把这件小事记下来，您接班时就能接得上。';
+ }else if(metrics[0][1]&&pain.length>1){
   const change=pain.at(-1).value-pain.at(-2).value;
   title=change>0?'比上次疼一些':change<0?'这次没那么疼了':'疼痛和上次一样';
+  warm=change>0?'这次比上次疼一些。看见她难受，您也不好受，记得把这次变化告诉医护。':change<0?'这次没那么疼了。能有一会儿舒服的时间，您也可以跟着松一口气。':'疼痛和上次差不多。先把她的感受记下来，陪她慢慢过这一段。';
  }
  const selected=metrics.filter(([,v])=>v).map(([l,v])=>l+' · '+v).concat(obs);
- const summary=selected.concat(detail||[]).join('，');
  const original={...latest,text:selected.concat(note||[]).join('，')};
- return letterMake(0,[original],title,summary,'open1',letterPairs.log,{
-  snapshot:{metrics,obs,detail,pain},aiDaily:!!line
+ return letterMake(0,[original],title,warm,'open1',letterPairs.log,{
+  snapshot:{metrics,obs,detail:note,warm,pain},aiDaily:!!line
  });
 }
 function letterDaily(records,call,me){
@@ -2666,12 +2694,10 @@ function painChart(rows){
   <span>${title}</span></div>`;
 }
 function snapshotBody(s){
- const cells=s.metrics.filter(([,value])=>value).map(([label,value])=>`<div class="patient-metric" role="listitem"><span class="patient-label">${sgEscape(label)}</span><strong>${sgEscape(value)}</strong></div>`).join('');
- const obs=s.obs.length?`<span class="observed">${sgEscape(sgShort(s.obs.join('、'),22))}</span>`:'';
- const note=s.detail?`<span class="daily-note-text">${sgEscape(sgShort(s.detail,50))}</span>`:'';
- const facts=obs||note?`<div class="daily-note">${obs}${note}</div>`:'';
- const history=s.pain?.length>1?`<div class="pain-history"><span class="pain-history-label">疼痛记录</span><span class="pain-history-list">${s.pain.map(p=>sgEscape(`${p.date} ${p.time} ${PAIN[p.value]}`)).join(' · ')}</span></div>`:'';
- return `<div class="patient-state" role="list">${cells}</div>${facts}${history}`;
+ const facts=s.metrics.filter(([,value])=>value).map(([label,value])=>`<span>${sgEscape(label)} ${sgEscape(value)}</span>`).join('');
+ const meta=facts?`<div class="patient-meta" aria-label="记录摘要">${facts}</div>`:'';
+ const warm=s.warm||s.detail||'这一笔照护记录，先替您留在这里。';
+ return `<p class="patient-warm">${sgEscape(sgShort(warm,96))}</p>${meta}`;
 }
 function sleepChart(nights){
  return `<div class="sleep-chart" role="group" aria-label="您最近三晚的睡眠">${nights.map((hours,i)=>{
@@ -2723,13 +2749,14 @@ function letterMark(e,k){
  const tabs=e.parentElement.querySelectorAll('[role=tab]');
  tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1;e.children[i].inert=i!==k;e.children[i].setAttribute('aria-hidden',String(i!==k))});
 }
-function letterMove(k,smooth=true){const e=sg('hc');if(!e)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;letterMark(e,k);e.scrollTo({left:k*letterStep(e),behavior:smooth&&!reduce?'smooth':'instant'})}
+function letterFit(e,k){const card=e?.children?.[k];if(!card)return;requestAnimationFrame(()=>{if(e.children[k]===card)e.style.height=Math.ceil(card.getBoundingClientRect().height)+'px'})}
+function letterMove(k,smooth=true){const e=sg('hc');if(!e)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;letterMark(e,k);letterFit(e,k);e.scrollTo({left:k*letterStep(e),behavior:smooth&&!reduce?'smooth':'instant'})}
 function sgShift(d){const k=(S.letterView.k+d+4)%4;letterMove(k);sg('theme-tab-'+k)?.focus({preventScroll:true})}
-ACT.sgAt=k=>letterMove(k);
+ACT.sgAt=k=>letterMove(k,false);
 SC.home.after=()=>{
  const e=sg('hc');if(!e)return;
  letterMove(S.letterView.k,false);
- e.addEventListener('scroll',()=>{let k=Math.max(0,Math.min(3,Math.round(e.scrollLeft/letterStep(e))));if(k!==S.letterView.k)letterMark(e,k)},{passive:true});
+ e.addEventListener('scroll',()=>{let k=Math.max(0,Math.min(3,Math.round(e.scrollLeft/letterStep(e))));if(k!==S.letterView.k){letterMark(e,k);letterFit(e,k)}},{passive:true});
  e.parentElement.addEventListener('keydown',ev=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(ev.key))return;ev.stopPropagation();ev.preventDefault();const k=ev.key==='Home'?0:ev.key==='End'?3:(S.letterView.k+(ev.key==='ArrowRight'?1:3))%4;letterMove(k);sg('theme-tab-'+k).focus({preventScroll:true})});
  let start=null;
  e.onpointerdown=ev=>{if(ev.pointerType==='mouse'&&ev.button===0)start=ev.clientX};

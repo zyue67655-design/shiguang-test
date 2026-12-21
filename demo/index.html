@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IWVuXAemSN8GbgmWts30wEexoFHizcjxR7/hWkpH4Es=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8k6rnGMKcMMGqabR7mrjpBQCMltZ+yVQUJXS6leI+P8=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>拾光回响 · 家庭陪伴精简版</title><style>:root{--paper:#F5F2EA;--sheet:#FBFAF6;--ink:#2F3A35;--ink2:#6B756F;--line:#DCD6C8;--qing:#4E6A5E;--qing2:#8FAE9F;--qingbg:#E6EEE9;--lamp:#E9B85C;--lampbg:#FBF1DC;--red:#B5654F;--redbg:#F6E4DD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.55}
 .wrap{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding:22px 18px;min-width:1000px}
@@ -549,7 +549,7 @@ dialog{border:none;border-radius:25px;width:min(440px,92vw);max-height:86dvh;pad
 .art-open1 img{object-position:62% 60%}.art-n3 img{object-position:50% 55%}.art-n4 img{object-position:50% 42%}
 .letter-note h2{display:flex;align-items:center;min-height:67px;width:72%;margin:0 0 15px;font:600 23px/1.42 var(--song);color:var(--letter-ink);letter-spacing:.03em;overflow-wrap:anywhere;text-wrap:pretty}
 .letter-note p{font-weight:400;font-size:15.5px;line-height:1.78;letter-spacing:.012em;margin:0;text-wrap:pretty;overflow-wrap:anywhere;color:var(--letter-ink)}
-.letter footer{margin:13px 20px 6px;min-height:46px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);justify-content:space-between;gap:8px}
+.letter footer{margin:13px 20px 6px;min-height:46px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);justify-content:space-between;gap:8px;flex-shrink:0}
 .letter-source,.letter-unsaid,.letter-go{font-size:13px;gap:3px;line-height:1.4;min-height:43px;color:var(--letter-ink);white-space:nowrap}
 .letter-source,.letter-unsaid{opacity:.85}.letter-unsaid{gap:6px}
 .letter-go{font-size:15px;color:var(--accent);font-weight:550;gap:7px}.letter-go svg{font-size:17px}.letter-source svg{font-size:12px}
@@ -2749,7 +2749,7 @@ function letterMark(e,k){
  const tabs=e.parentElement.querySelectorAll('[role=tab]');
  tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===k));b.tabIndex=i===k?0:-1;e.children[i].inert=i!==k;e.children[i].setAttribute('aria-hidden',String(i!==k))});
 }
-function letterFit(e,k){const card=e?.children?.[k];if(!card)return;requestAnimationFrame(()=>{if(e.children[k]===card)e.style.height=Math.ceil(card.getBoundingClientRect().height)+'px'})}
+function letterFit(e,k){const card=e?.children?.[k];if(!card)return;requestAnimationFrame(()=>{if(e.children[k]!==card)return;const h=Math.max(card.scrollHeight,card.offsetHeight);e.style.height=Math.ceil(h)+'px'})}
 function letterMove(k,smooth=true){const e=sg('hc');if(!e)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;letterMark(e,k);letterFit(e,k);e.scrollTo({left:k*letterStep(e),behavior:smooth&&!reduce?'smooth':'instant'})}
 function sgShift(d){const k=(S.letterView.k+d+4)%4;letterMove(k);sg('theme-tab-'+k)?.focus({preventScroll:true})}
 ACT.sgAt=k=>letterMove(k,false);

@@ -2550,7 +2550,7 @@ function dailySnapshot(latest,call){
  let title=call+'的近况',warm=note||'这一笔照护记录，先替您留在这里。';
  if(r.morningSample){
   title=call+'还惦记着\n老家的味道';
-  warm='早上她说想吃藕夹。能说出想吃什么，是今天的一点好消息。您也记得吃口热的。';
+   warm='早上她说想吃藕夹。能说出想吃什么，是昨天的一点好消息。您也记得吃口热的。';
  }else if(line){
   title=line.quote&&latest.text.includes(line.quote)?line.quote:title;
   warm=line.text;
